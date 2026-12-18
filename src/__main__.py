@@ -6,10 +6,12 @@ from pathlib import Path
 
 from .config import read
 from .graph import analyze
+from .reverse import reverse
 
 
 def run(settings):
-    for node, targets in analyze(settings).items():
+    graph = reverse(settings) if settings.reverse else analyze(settings)
+    for node, targets in graph.items():
         print(node, "->", ", ".join(targets) or "-")
 
 
