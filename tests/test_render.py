@@ -34,3 +34,10 @@ class RenderTests(unittest.TestCase):
                 edges = root.findall(".//*[@class='edge']")
                 self.assertEqual(len(edges), expected)
                 self.assertTrue(path.with_suffix(".dot").exists())
+
+    def test_unicode_path(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "Рабочий стол" / "граф 6.svg"
+            save({"A": ["B"], "B": []}, path)
+            self.assertTrue(ET.parse(path).getroot().tag.endswith("}svg"))
+            self.assertTrue(path.with_suffix(".dot").exists())

@@ -49,9 +49,11 @@ def save(graph, output):
         raise ValueError("Установите Graphviz и добавьте dot в PATH")
     output.parent.mkdir(parents=True, exist_ok=True)
     source = output.with_suffix(".dot")
-    source.write_text(dot(graph), encoding="utf-8")
-    result = subprocess.run([program, "-Tsvg", str(source)],
-                            capture_output=True, check=False)
+    data = dot(graph).encode("utf-8")
+    source.write_bytes(data)
+    result = subprocess.run(
+        [program, "-Tsvg"], input=data, capture_output=True, check=False,
+    )
     if result.returncode:
         raise ValueError(result.stderr.decode(errors="replace"))
     output.write_bytes(result.stdout)
