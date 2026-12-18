@@ -6,13 +6,16 @@ from pathlib import Path
 
 from .config import read
 from .graph import analyze
-from .reverse import reverse
+from .render import save, tree
 
 
 def run(settings):
-    graph = reverse(settings) if settings.reverse else analyze(settings)
-    for node, targets in graph.items():
-        print(node, "->", ", ".join(targets) or "-")
+    graph = analyze(settings)
+    if settings.ascii_tree:
+        print("\n".join(tree(graph)))
+    save(graph, settings.output)
+    print("DOT:", settings.output.with_suffix(".dot").resolve())
+    print("SVG:", settings.output.resolve())
 
 
 def main():

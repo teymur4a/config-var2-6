@@ -37,7 +37,7 @@ def source(base, value, test):
 
 def validate(section, base):
     missing = set(KEYS.split()) - set(section)
-    extra = set(section) - set(KEYS.split()) - {"reverse", "candidates"}
+    extra = set(section) - set(KEYS.split())
     if missing or extra:
         absent = sorted(missing)
         raise ValueError(f"Отсутствуют {absent}, лишние {sorted(extra)}")
@@ -63,8 +63,6 @@ class Settings:
     ascii_tree: bool
     max_depth: int
     exclude: str
-    reverse: bool = False
-    candidates: str = ""
 
 
 def read(path):
@@ -83,6 +81,4 @@ def read(path):
         data["package"], source(base, data["repository"], test), test,
         base / data["output"], flag(data, "ascii_tree"),
         int(data["max_depth"]), data["exclude"],
-        flag(data, "reverse") if "reverse" in data else False,
-        data.get("candidates", ""),
     )
