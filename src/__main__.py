@@ -5,17 +5,12 @@ import configparser
 from pathlib import Path
 
 from .config import read
-from .maven import Maven
+from .graph import analyze
 
 
 def run(settings):
-    if settings.test_mode:
-        raise ValueError("На этапе 2 нужен URL Maven, выберите core.ini")
-    deps = Maven(settings.repository).direct(settings.package)
-    for dep in deps:
-        print(dep.gav, dep.scope, "optional" if dep.optional else "")
-    if not deps:
-        print("Нет прямых зависимостей")
+    for node, targets in analyze(settings).items():
+        print(node, "->", ", ".join(targets) or "-")
 
 
 def main():
